@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acceso a mis siete repositorios de GitHub">
+
+    <title>Mis proyectos | GitHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f6f9;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #24292f;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #656d76;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .repositories {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .repo-button {
+            display: block;
+            padding: 15px;
+            background: #24292f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .repo-button:hover {
+            background: #0969da;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #8c959f;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Mis proyectos</h1>
+        <p class="subtitle">
+            Accede a mis siete repositorios de GitHub
+        </p>
+
+        <nav class="repositories">
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO1"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 1
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO2"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 2
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO3"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 3
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO4"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 4
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO5"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 5
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO6"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 6
+            </a>
+
+            <a class="repo-button"
+               href="https://github.com/USUARIO/REPOSITORIO7"
+               target="_blank" rel="noopener noreferrer">
+                Repositorio 7
+            </a>
+
+        </nav>
+
+        <footer>
+            © 2026 · Mis proyectos en GitHub
+        </footer>
+
+    </main>
+
+</body>
+</html>
