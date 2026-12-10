@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Acceso a mis siete repositorios de GitHub">
+    <meta name="description" content="Proyectos y repositorios GitHub del equipo de desarrollo">
 
-    <title>Mis proyectos | GitHub</title>
+    <title>Proyectos del equipo | GitHub</title>
 
     <style>
         * {
@@ -15,74 +15,298 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --bg: #f6f8fa;
+            --surface: #ffffff;
+            --border: #d1d9e0;
+            --text: #1f2328;
+            --muted: #59636e;
+            --dark: #25292e;
+            --blue: #0969da;
+            --green: #1f883d;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
+        }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 22px 30px;
+            border-bottom: 1px solid #444c56;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            background: #f4f6f9;
-            padding: 25px;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .container {
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
-            background: white;
-            padding: 40px 30px;
-            border-radius: 16px;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            color: #24292f;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
-
-        .subtitle {
-            color: #656d76;
-            margin-bottom: 30px;
-            font-size: 15px;
-        }
-
-        .repositories {
+        .brand {
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 12px;
         }
 
-        .repo-button {
-            display: block;
-            padding: 15px;
-            background: #24292f;
+        .brand svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        .brand h1 {
+            font-size: 21px;
+        }
+
+        .header-link {
             color: white;
             text-decoration: none;
+            border: 1px solid #6e7781;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .header-link:hover {
+            background: #444c56;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+        .search:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #0969da22;
+        }
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: var(--green);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .download-button:hover {
+            background: #1a7f37;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 16px;
+        }
+
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .user-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .user-header {
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+        }
+
+        .user-info {
+            min-width: 0;
+        }
+
+        .user-info h3 {
             font-size: 16px;
-            font-weight: bold;
-            transition: background 0.2s, transform 0.2s;
+            margin-bottom: 4px;
         }
 
-        .repo-button:hover {
-            background: #0969da;
-            transform: translateY(-2px);
-        }
-
-        footer {
-            margin-top: 30px;
-            color: #8c959f;
+        .username {
+            color: var(--muted);
             font-size: 13px;
         }
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 30px 20px;
+        .profile-link {
+            margin-left: auto;
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .profile-link:hover {
+            text-decoration: underline;
+        }
+
+        .repo-count {
+            padding: 12px 18px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .repositories {
+            padding: 12px 18px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .repo {
+            padding: 12px 0;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .repo:last-child {
+            border-bottom: none;
+        }
+
+        .repo-name {
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .repo-name:hover {
+            text-decoration: underline;
+        }
+
+        .repo-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .repo-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
+
+        .language-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #8250df;
+            margin-right: 5px;
+        }
+
+        .loading, .error {
+            padding: 20px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .error {
+            color: #cf222e;
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 750px) {
+            .users-grid {
+                grid-template-columns: 1fr;
             }
 
-            h1 {
-                font-size: 24px;
+            .intro h2 {
+                font-size: 23px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 18px;
+            }
+
+            main {
+                margin: 28px auto;
+                padding: 0 15px;
+            }
+
+            .user-header {
+                flex-wrap: wrap;
             }
         }
     </style>
@@ -90,64 +314,236 @@
 
 <body>
 
-    <main class="container">
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5z"/>
+            </svg>
+            <h1>Proyectos del equipo</h1>
+        </div>
 
-        <h1>Mis proyectos</h1>
-        <p class="subtitle">
-            Accede a mis siete repositorios de GitHub
+        <a class="header-link"
+           href="https://github.com"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+    </div>
+</header>
+
+<main>
+
+    <section class="intro">
+        <h2>Repositorios del equipo</h2>
+        <p>
+            Accede a los perfiles y proyectos de los integrantes
+            del equipo de desarrollo.
         </p>
+    </section>
 
-        <nav class="repositories">
+    <div class="toolbar">
+        <input
+            type="search"
+            id="search"
+            class="search"
+            placeholder="Buscar repositorios..."
+            aria-label="Buscar repositorios">
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO1"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 1
-            </a>
+        <a href="./docker-compose.yml"
+           class="download-button"
+           download="docker-compose.yml">
+            ↓ Descargar Docker Compose
+        </a>
+    </div>
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO2"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 2
-            </a>
+    <h2 class="section-title">Integrantes y repositorios</h2>
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO3"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 3
-            </a>
+    <section class="users-grid" id="users">
+        <p class="loading">Cargando repositorios de GitHub...</p>
+    </section>
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO4"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 4
-            </a>
+</main>
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO5"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 5
-            </a>
+<footer>
+    © 2026 · Proyectos del equipo de desarrollo
+</footer>
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO6"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 6
-            </a>
+<script>
+    const users = [
+        "Marquitos24",
+        "Kevin-Zelaya",
+        "nicolasorteg",
+        "NizarSaidi",
+        "Burda3",
+        "Aitoraros"
+    ];
 
-            <a class="repo-button"
-               href="https://github.com/USUARIO/REPOSITORIO7"
-               target="_blank" rel="noopener noreferrer">
-                Repositorio 7
-            </a>
+    const usersContainer = document.getElementById("users");
+    const searchInput = document.getElementById("search");
 
-        </nav>
+    let repositories = [];
 
-        <footer>
-            © 2026 · Mis proyectos en GitHub
-        </footer>
+    async function loadUser(username) {
+        const response = await fetch(
+            `https://api.github.com/users/${username}`
+        );
 
-    </main>
+        if (!response.ok) {
+            throw new Error("No se pudo cargar el perfil");
+        }
+
+        const profile = await response.json();
+
+        const repoResponse = await fetch(
+            `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`
+        );
+
+        if (!repoResponse.ok) {
+            throw new Error("No se pudieron cargar los repositorios");
+        }
+
+        const repos = await repoResponse.json();
+
+        return { profile, repos };
+    }
+
+    function createRepoElement(repo) {
+        const article = document.createElement("article");
+        article.className = "repo";
+
+        const link = document.createElement("a");
+        link.className = "repo-name";
+        link.href = repo.html_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = repo.name;
+
+        const description = document.createElement("p");
+        description.className = "repo-description";
+        description.textContent =
+            repo.description || "Sin descripción disponible.";
+
+        const meta = document.createElement("div");
+        meta.className = "repo-meta";
+
+        const language = document.createElement("span");
+        language.textContent = repo.language || "Sin lenguaje";
+
+        const stars = document.createElement("span");
+        stars.textContent = `★ ${repo.stargazers_count}`;
+
+        const forks = document.createElement("span");
+        forks.textContent = `⑂ ${repo.forks_count}`;
+
+        meta.append(language, stars, forks);
+        article.append(link, description, meta);
+
+        return article;
+    }
+
+    function createUserCard(profile, repos) {
+        const card = document.createElement("article");
+        card.className = "user-card";
+
+        const header = document.createElement("div");
+        header.className = "user-header";
+
+        const avatar = document.createElement("img");
+        avatar.className = "avatar";
+        avatar.src = profile.avatar_url;
+        avatar.alt = `Avatar de ${profile.login}`;
+
+        const info = document.createElement("div");
+        info.className = "user-info";
+
+        const name = document.createElement("h3");
+        name.textContent = profile.name || profile.login;
+
+        const username = document.createElement("p");
+        username.className = "username";
+        username.textContent = `@${profile.login}`;
+
+        info.append(name, username);
+
+        const profileLink = document.createElement("a");
+        profileLink.className = "profile-link";
+        profileLink.href = profile.html_url;
+        profileLink.target = "_blank";
+        profileLink.rel = "noopener noreferrer";
+        profileLink.textContent = "Ver perfil ↗";
+
+        header.append(avatar, info, profileLink);
+
+        const count = document.createElement("p");
+        count.className = "repo-count";
+        count.textContent = `${repos.length} repositorios públicos`;
+
+        const repoList = document.createElement("div");
+        repoList.className = "repositories";
+
+        if (repos.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "empty";
+            empty.textContent = "No hay repositorios públicos.";
+            repoList.append(empty);
+        }
+
+        repos.forEach(repo => {
+            repoList.append(createRepoElement(repo));
+        });
+
+        card.append(header, count, repoList);
+
+        return card;
+    }
+
+    async function loadAllUsers() {
+        usersContainer.innerHTML = "";
+
+        const results = await Promise.allSettled(
+            users.map(username => loadUser(username))
+        );
+
+        repositories = [];
+
+        results.forEach((result, index) => {
+            if (result.status === "fulfilled") {
+                const { profile, repos } = result.value;
+
+                repositories.push({
+                    username: profile.login,
+                    repos
+                });
+
+                usersContainer.append(
+                    createUserCard(profile, repos)
+                );
+            } else {
+                const error = document.createElement("p");
+                error.className = "error";
+                error.textContent =
+                    `No se pudo cargar el perfil ${users[index]}.`;
+
+                usersContainer.append(error);
+            }
+        });
+    }
+
+    searchInput.addEventListener("input", () => {
+        const term = searchInput.value.toLowerCase();
+
+        usersContainer.querySelectorAll(".user-card").forEach(card => {
+            const matches = card.textContent.toLowerCase().includes(term);
+            card.style.display = matches ? "" : "none";
+        });
+    });
+
+    loadAllUsers().catch(() => {
+        usersContainer.textContent =
+            "No se pudieron cargar los datos de GitHub. Comprueba tu conexión.";
+    });
+</script>
 
 </body>
 </html>
